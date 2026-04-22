@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CureAI – AI-powered healthcare assistant. Describe your symptoms and find the right specialist instantly.">
+  <title>CureAI – AI Healthcare Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L13.09 8.26L19 7L15.45 11.86L21 14L15.45 16.14L19 21L13.09 15.74L12 22L10.91 15.74L5 21L8.55 16.14L3 14L8.55 11.86L5 7L10.91 8.26L12 2Z" fill="url(#logoGrad)" stroke="url(#logoGrad)" stroke-width="0.5"/>
+            <defs>
+              <linearGradient id="logoGrad" x1="0" y1="0" x2="24" y2="24">
+                <stop offset="0%" stop-color="#9747FF"/>
+                <stop offset="100%" stop-color="#00D4FF"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span class="logo-text">CureAI</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="doctors.html" class="nav-link">Doctors</a>
+        <a href="#how-it-works" class="nav-link">How It Works</a>
+        <a href="#features" class="nav-link">Features</a>
+      </div>
+      <div class="nav-actions">
+        <button class="btn-ghost">Sign In</button>
+        <a href="doctors.html" class="btn-primary">Find a Doctor</a>
+      </div>
+      <button class="menu-toggle" id="menuToggle">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="glow glow-1"></div>
+      <div class="glow glow-2"></div>
+      <div class="grid-overlay"></div>
+    </div>
+    <div class="hero-container">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          AI-Powered Healthcare Platform
+        </div>
+        <h1 class="hero-title">
+          Describe Your Symptoms,<br>
+          <span class="gradient-text">Find the Right Doctor</span>
+        </h1>
+        <p class="hero-subtitle">
+          Our AI analyzes your symptoms in seconds and matches you with the perfect specialist — ranked by distance, cost, rating, and availability.
+        </p>
+
+        <!-- SYMPTOM INPUT -->
+        <div class="symptom-form" id="symptomForm">
+          <div class="input-wrapper">
+            <svg class="input-icon" width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M9 12H15M12 9V15M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="#9747FF" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <textarea 
+              id="symptomInput" 
+              placeholder="Describe your symptoms... (e.g., 'I have a persistent headache and dizziness for 3 days')"
+              rows="3"
+            ></textarea>
+          </div>
+          <button class="btn-analyze" id="analyzeBtn" onclick="analyzeSymptoms()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" fill="white"/>
+            </svg>
+            Analyze with AI
+          </button>
+        </div>
+
+        <!-- QUICK SYMPTOMS -->
+        <div class="quick-symptoms">
+          <span class="quick-label">Quick select:</span>
+          <div class="symptom-chips">
+            <button class="chip" onclick="setSymptom('Fever and cold with body aches')">🤒 Fever & Cold</button>
+            <button class="chip" onclick="setSymptom('Severe headache and migraine for 2 days')">🧠 Headache</button>
+            <button class="chip" onclick="setSymptom('Chest pain and shortness of breath')">❤️ Chest Pain</button>
+            <button class="chip" onclick="setSymptom('Back pain and joint stiffness')">🦴 Back Pain</button>
+            <button class="chip" onclick="setSymptom('Skin rash and itching')">🧴 Skin Issues</button>
+            <button class="chip" onclick="setSymptom('Eye redness and blurred vision')">👁️ Eye Problems</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-card glass-card">
+          <img src="hero_illustration.png" alt="AI Healthcare" class="hero-img">
+          <div class="floating-stat stat-1">
+            <div class="stat-icon">🏥</div>
+            <div>
+              <div class="stat-num">54+</div>
+              <div class="stat-lbl">Specialists</div>
+            </div>
+          </div>
+          <div class="floating-stat stat-2">
+            <div class="stat-icon">⚡</div>
+            <div>
+              <div class="stat-num">&lt;30s</div>
+              <div class="stat-lbl">AI Analysis</div>
+            </div>
+          </div>
+          <div class="floating-stat stat-3">
+            <div class="stat-icon">⭐</div>
+            <div>
+              <div class="stat-num">4.8</div>
+              <div class="stat-lbl">Avg Rating</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI ANALYSIS RESULT (Hidden until analyze) -->
+  <section class="analysis-section" id="analysisSection" style="display:none;">
+    <div class="container">
+      <div class="analysis-header">
+        <div class="ai-badge">
+          <div class="ai-pulse"></div>
+          AI Analysis Complete
+        </div>
+        <h2>Based on your symptoms, here's what our AI found:</h2>
+      </div>
+      <div class="analysis-grid">
+        <div class="analysis-card glass-card">
+          <h3>🔍 Possible Conditions</h3>
+          <div id="conditionsList"></div>
+        </div>
+        <div class="analysis-card glass-card">
+          <h3>👨‍⚕️ Recommended Specialists</h3>
+          <div id="specialistsList"></div>
+          <a href="doctors.html" id="findDoctorsBtn" class="btn-primary w-full mt-16">Find These Doctors →</a>
+        </div>
+      </div>
+      <div class="urgency-banner" id="urgencyBanner"></div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how-it-works section" id="how-it-works">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge">Simple & Fast</div>
+        <h2 class="section-title">How CureAI Works</h2>
+        <p class="section-sub">Three steps to the right doctor</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-number">01</div>
+          <div class="step-icon">📝</div>
+          <h3>Describe Symptoms</h3>
+          <p>Type your symptoms in plain language. Our AI understands natural language — no medical jargon needed.</p>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step-card">
+          <div class="step-number">02</div>
+          <div class="step-icon">🤖</div>
+          <h3>AI Analysis</h3>
+          <p>Our advanced AI analyzes your symptoms, identifies possible conditions, and recommends the right specialist with confidence scores.</p>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step-card">
+          <div class="step-number">03</div>
+          <div class="step-icon">📅</div>
+          <h3>Book Appointment</h3>
+          <p>Choose from top-ranked doctors sorted by distance, rating, cost, and availability. Book instantly.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPECIALTIES -->
+  <section class="specialties section" id="features">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge">9 Specialties</div>
+        <h2 class="section-title">All Specialties Covered</h2>
+        <p class="section-sub">Expert doctors across every field of medicine</p>
+      </div>
+      <div class="specialties-grid">
+        <a href="doctors.html?specialty=general" class="specialty-card glass-card">
+          <div class="spec-icon">🏥</div>
+          <div class="spec-name">General Physician</div>
+          <div class="spec-condition">Fever, Cold, Flu</div>
+          <div class="spec-count">6 Doctors</div>
+        </a>
+        <a href="doctors.html?specialty=neuro" class="specialty-card glass-card">
+          <div class="spec-icon">🧠</div>
+          <div class="spec-name">Neurologist</div>
+          <div class="spec-condition">Headache, Migraine</div>
+          <div class="spec-count">6 Doctors</div>
+        </a>
+        <a href="doctors.html?specialty=cardio" class="specialty-card glass-card">
+          <div class="spec-icon">❤️</div>
+          <div class="spec-name">Cardiologist</div>
+          <div class="spec-condition">Heart Issues</div>
+          <div class="spec-count">6 Doctors</div>
+        </a>
+        <a href="doctors.html?specialty=ortho" class="specialty-card glass-card">
+          <div class="spec-icon">🦴</div>
+          <div class="spec-name">Orthopedic</div>
+          <div class="spec-condition">Bone & Joint Pain</div>
+          <div class="spec-count">6 Doctors</div>
+        </a>
+        <a href="doctors.html?specialty=dental" class="specialty-card glass-card">
+          <div class="spec-icon">🦷</div>
+          <div class="spec-name">Dentist</div>
+          <div class="spec-condition">Dental Issues</div>
+          <div class="spec-count">6 Doctors</div>
+        </a>
+        <a href="doctors.html?specialty=pediatric" class="specialty-card glass-card">
+          <div class="spec-icon">👶</div>
+          <div class="spec-name">Pediatrician</div>
+          <div class="spec-condition">Child Care</div>
+          <div class="spec-count">6 Doctors</div>
+        </a>
+        <a href="doctors.html?specialty=eye" class="specialty-card glass-card">
+          <div class="spec-icon">👁️</div>
+          <div class="spec-name">Ophthalmologist</div>
+          <div class="spec-condition">Eye Problems</div>
+          <div class="spec-count">5 Doctors</div>
+        </a>
+        <a href="doctors.html?specialty=derma" class="specialty-card glass-card">
+          <div class="spec-icon">🧴</div>
+          <div class="spec-name">Dermatologist</div>
+          <div class="spec-condition">Skin Issues</div>
+          <div class="spec-count">6 Doctors</div>
+        </a>
+        <a href="doctors.html?specialty=ent" class="specialty-card glass-card">
+          <div class="spec-icon">🤧</div>
+          <div class="spec-name">ENT Specialist</div>
+          <div class="spec-condition">Ear, Nose, Throat</div>
+          <div class="spec-count">6 Doctors</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats-section section">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-big">54+</div>
+          <div class="stat-desc">Verified Specialists</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <div class="stat-big">9</div>
+          <div class="stat-desc">Medical Specialties</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <div class="stat-big">4.8★</div>
+          <div class="stat-desc">Average Rating</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <div class="stat-big">₹200</div>
+          <div class="stat-desc">Starting Consultation Fee</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <div class="logo-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2L13.09 8.26L19 7L15.45 11.86L21 14L15.45 16.14L19 21L13.09 15.74L12 22L10.91 15.74L5 21L8.55 16.14L3 14L8.55 11.86L5 7L10.91 8.26L12 2Z" fill="url(#fLogoGrad)"/>
+                <defs>
+                  <linearGradient id="fLogoGrad" x1="0" y1="0" x2="24" y2="24">
+                    <stop offset="0%" stop-color="#9747FF"/>
+                    <stop offset="100%" stop-color="#00D4FF"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <span class="logo-text">CureAI</span>
+          </a>
+          <p>AI-powered healthcare platform connecting patients with the right specialists, faster.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Platform</h4>
+          <a href="index.html">Home</a>
+          <a href="doctors.html">Find Doctors</a>
+          <a href="#how-it-works">How It Works</a>
+        </div>
+        <div class="footer-links">
+          <h4>Specialties</h4>
+          <a href="doctors.html?specialty=cardio">Cardiology</a>
+          <a href="doctors.html?specialty=neuro">Neurology</a>
+          <a href="doctors.html?specialty=derma">Dermatology</a>
+          <a href="doctors.html">All Specialties</a>
+        </div>
+        <div class="footer-links">
+          <h4>Company</h4>
+          <a href="#">About Us</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Contact</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 CureAI. All rights reserved.</p>
+        <p>Built with ❤️ for better healthcare access.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
