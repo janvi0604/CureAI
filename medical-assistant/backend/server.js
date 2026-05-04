@@ -13,8 +13,8 @@ const supabase = createClient(
   process.env.SUPABASE_KEY
 );
 
-const client = new Anthropic({ 
-  apiKey: process.env.ANTHROPIC_API_KEY 
+const client = new Anthropic({
+  apiKey: process.env.ANTHROPIC_API_KEY
 });
 
 // Test route
@@ -22,7 +22,6 @@ app.get("/", (req, res) => {
   res.send("Cure AI backend is running!");
 });
 
-// AI Symptom Checker
 app.post("/chat", async (req, res) => {
   try {
     const { message } = req.body;
@@ -45,17 +44,17 @@ app.post("/appointments/book", async (req, res) => {
     const { data, error } = await supabase
       .from('appointments')
       .insert([
-        { 
-          patient_name: name, 
-          doctor_name: doctor, 
-          specialty, 
-          appointment_date: date, 
-          appointment_time: time, 
+        {
+          patient_name: name,
+          doctor_name: doctor,
+          specialty,
+          appointment_date: date,
+          appointment_time: time,
           phone,
           age,
           gender,
           reason,
-          notes 
+          notes
         }
       ])
       .select();
