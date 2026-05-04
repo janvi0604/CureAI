@@ -1,21 +1,21 @@
 :root {
-  --primary: #9747FF;
-  --primary-glow: rgba(151, 71, 255, 0.4);
-  --secondary: #00D4FF;
-  --bg-dark: #0A0A0C;
-  --bg-card: #15151A;
-  --bg-input: #1E1E26;
-  --text-main: #FFFFFF;
-  --text-dim: #A0A0B0;
-  --accent-purple: #9747FF;
-  --accent-cyan: #00D4FF;
-  --gradient-main: linear-gradient(135deg, #9747FF 0%, #00D4FF 100%);
-  --glass-bg: rgba(255, 255, 255, 0.03);
-  --glass-border: rgba(255, 255, 255, 0.08);
+  --primary: #0D9488;
+  --primary-glow: rgba(13, 148, 136, 0.2);
+  --secondary: #14B8A6;
+  --bg-dark: #0F172A;
+  --bg-card: #1E293B;
+  --bg-input: #334155;
+  --text-main: #F8FAFC;
+  --text-dim: #94A3B8;
+  --accent-purple: #0D9488;
+  --accent-cyan: #14B8A6;
+  --gradient-main: linear-gradient(135deg, #0D9488 0%, #14B8A6 100%);
+  --glass-bg: #1E293B;
+  --glass-border: #334155;
   --font-inter: 'Inter', sans-serif;
-  --radius-lg: 16px;
-  --radius-md: 12px;
-  --shadow-glow: 0 0 30px rgba(151, 71, 255, 0.2);
+  --radius-lg: 12px;
+  --radius-md: 8px;
+  --shadow-glow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
 }
 
 * {
@@ -48,31 +48,32 @@ body {
 }
 
 .glass-card {
-  background: var(--glass-bg);
-  backdrop-filter: blur(12px);
+  background: var(--bg-card);
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-lg);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
 }
 
 .btn-primary {
-  background: var(--gradient-main);
+  background: var(--primary);
   color: white;
   border: none;
   padding: 12px 28px;
-  border-radius: 50px;
+  border-radius: var(--radius-md);
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all 0.2s ease;
   text-decoration: none;
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  box-shadow: 0 4px 15px rgba(151, 71, 255, 0.3);
+  box-shadow: 0 2px 4px rgba(13, 148, 136, 0.2);
 }
 
 .btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(151, 71, 255, 0.4);
+  background: var(--secondary);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(13, 148, 136, 0.3);
 }
 
 .btn-ghost {
@@ -80,15 +81,15 @@ body {
   color: var(--text-main);
   border: 1px solid var(--glass-border);
   padding: 12px 28px;
-  border-radius: 50px;
+  border-radius: var(--radius-md);
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all 0.2s ease;
 }
 
 .btn-ghost:hover {
-  background: var(--glass-bg);
-  border-color: var(--primary);
+  background: var(--bg-input);
+  border-color: var(--text-dim);
 }
 
 /* NAVBAR */

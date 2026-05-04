@@ -1,0 +1,490 @@
+/* Doctor Listing Page – Cure AI style */
+.doctor-listing-page {
+  min-height: calc(100vh - 72px);
+  background: #f8fafc;
+}
+
+/* ── Top Bar ── */
+.listing-topbar {
+  background: #fff;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 12px 0;
+}
+
+.topbar-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.back-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #475569;
+  font-weight: 500;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.back-link:hover {
+  color: #0f172a;
+}
+
+.topbar-right {
+  display: flex;
+  gap: 10px;
+}
+
+.topbar-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #fff;
+  color: #475569;
+  font-size: 0.875rem;
+  font-family: var(--font-family);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.topbar-btn:hover {
+  border-color: #cbd5e1;
+  background: #f8fafc;
+}
+
+/* ── Context Header ── */
+.listing-context {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px 20px 20px;
+}
+
+.context-specialty {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 4px;
+}
+
+.context-symptoms {
+  font-size: 0.9rem;
+  color: #64748b;
+  margin-bottom: 16px;
+}
+
+.context-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+}
+
+.context-actions .topbar-btn {
+  background: #fff;
+}
+
+/* ── Content ── */
+.listing-content {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 20px 80px;
+}
+
+/* ── Best Option Card ── */
+.best-option-card {
+  background: #2563EB;
+  border-radius: 16px;
+  padding: 24px;
+  color: #fff;
+  margin-bottom: 32px;
+}
+
+.best-option-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: #fff;
+}
+
+.best-doctor-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.best-doctor-img {
+  width: 60px;
+  height: 60px;
+  border-radius: 8px;
+  object-fit: cover;
+  background: #fff;
+}
+
+.best-doctor-name {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 2px;
+}
+
+.best-doctor-specialty {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.8);
+  margin-bottom: 6px;
+}
+
+.best-rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 500;
+  font-size: 0.85rem;
+  color: #fff;
+}
+
+/* ── Stats Grid ── */
+.best-stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.best-stat {
+  background: rgba(255,255,255,0.1);
+  border-radius: 8px;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stat-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.7);
+}
+
+.stat-value {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+/* ── Why Best ── */
+.best-why {
+  background: rgba(255,255,255,0.1);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+}
+
+.why-label {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 4px;
+}
+
+.why-text {
+  font-size: 0.85rem;
+  color: #fff;
+  line-height: 1.4;
+}
+
+/* ── Book Best Button ── */
+.book-best-btn {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  background: #fff;
+  color: #2563EB;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-align: center;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.book-best-btn:hover {
+  background: #f8fafc;
+}
+
+/* ── Other Doctors Grid ── */
+.other-doctors-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.other-doctor-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid #e2e8f0;
+  position: relative;
+}
+
+.rank-badge {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.other-doctor-top {
+  display: flex;
+  gap: 16px;
+  margin-top: 36px;
+  margin-bottom: 20px;
+}
+
+.other-doctor-img {
+  width: 72px;
+  height: 72px;
+  border-radius: 8px;
+  object-fit: cover;
+  background: #f1f5f9;
+}
+
+.other-doctor-name {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #0f172a;
+  margin-bottom: 2px;
+}
+
+.other-doctor-spec {
+  font-size: 0.8rem;
+  color: #64748b;
+  margin-bottom: 6px;
+}
+
+.other-rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8rem;
+  color: #0f172a;
+  font-weight: 600;
+}
+
+.other-rating span {
+  color: #475569;
+  font-weight: 500;
+}
+
+.other-reviews {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  margin-top: 4px;
+}
+
+/* Match Score */
+.match-score-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  padding: 12px 16px;
+  background: #f8fafc;
+  border-radius: 8px 8px 0 0;
+  border: 1px solid #e2e8f0;
+  border-bottom: none;
+}
+
+.match-score-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #2563EB;
+}
+
+.match-score-right {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #2563EB;
+}
+
+.match-pct {
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.match-bar-track {
+  height: 6px;
+  background: #e2e8f0;
+  border-radius: 0 0 8px 8px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.match-bar-fill {
+  height: 100%;
+  background: #2563EB;
+  border-radius: 0 0 8px 8px;
+}
+
+/* Stats */
+.other-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.other-stat {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.other-stat.green { color: #16a34a; }
+.other-stat.blue { color: #2563EB; }
+.other-stat.orange { color: #d97706; }
+.other-stat.purple { color: #9333ea; }
+
+.other-clinic {
+  font-size: 0.85rem;
+  color: #475569;
+  margin-bottom: 8px;
+}
+
+.other-next {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #0f172a;
+  background: #f1f5f9;
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 6px;
+  margin-bottom: 24px;
+}
+
+/* Actions */
+.other-card-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.view-details-btn,
+.book-now-btn {
+  flex: 1;
+  text-align: center;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.view-details-btn {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  color: #475569;
+}
+
+.view-details-btn:hover {
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+.book-now-btn {
+  background: #0f172a;
+  color: #fff;
+  border: 1px solid #0f172a;
+}
+
+.book-now-btn:hover {
+  background: #1e293b;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .other-doctors-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 576px) {
+  .best-stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Filters ── */
+.filter-panel {
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  padding: 16px 20px;
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  animation: slideDown 0.2s ease-out;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.filter-group label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.filter-group input[type="range"] {
+  accent-color: #2563EB;
+}
+
+.topbar-btn.active-filter {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  color: #2563EB;
+}
+
+.no-results-msg {
+  text-align: center;
+  padding: 60px 20px;
+  background: #fff;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  color: #64748b;
+  font-weight: 500;
+}
+
+@media (max-width: 640px) {
+  .filter-panel {
+    grid-template-columns: 1fr;
+  }
+}
+

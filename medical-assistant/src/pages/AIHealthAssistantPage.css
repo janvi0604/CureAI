@@ -1,0 +1,131 @@
+.ai-assistant-page {
+  padding: 40px 0;
+  height: calc(100vh - 72px - 64px); /* Full height minus navbar and some footer padding approx */
+  min-height: 600px;
+}
+
+.chat-container {
+  height: 100%;
+}
+
+.chat-layout {
+  height: 100%;
+  background-color: var(--bg-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-main-area {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.chat-header {
+  padding: 24px;
+  border-bottom: 1px solid var(--border-color);
+  background-color: var(--bg-white);
+  text-align: center;
+}
+
+.chat-header h2 {
+  font-size: 1.5rem;
+  color: var(--text-dark);
+  margin-bottom: 4px;
+}
+
+.chat-header p {
+  color: var(--primary);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.chat-messages-area {
+  flex: 1;
+  padding: 24px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-color);
+}
+
+.chat-input-area {
+  padding: 20px 24px;
+  background-color: var(--bg-white);
+  border-top: 1px solid var(--border-color);
+}
+
+.medical-disclaimer {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 12px;
+  background-color: rgba(245, 158, 11, 0.1);
+  border-radius: var(--radius-sm);
+  border-left: 3px solid #F59E0B;
+}
+
+.disclaimer-icon {
+  color: #F59E0B;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.medical-disclaimer p {
+  font-size: 0.75rem;
+  color: var(--text-gray);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Typing indicator */
+.loading-indicator {
+  padding: 16px 24px !important;
+}
+
+.typing-dots {
+  display: flex;
+  gap: 4px;
+}
+
+.typing-dots span {
+  width: 8px;
+  height: 8px;
+  background-color: var(--text-light);
+  border-radius: 50%;
+  animation: typing 1.4s infinite ease-in-out both;
+}
+
+.typing-dots span:nth-child(1) {
+  animation-delay: -0.32s;
+}
+
+.typing-dots span:nth-child(2) {
+  animation-delay: -0.16s;
+}
+
+@keyframes typing {
+  0%, 80%, 100% { transform: scale(0); }
+  40% { transform: scale(1); }
+}
+
+@media (max-width: 768px) {
+  .ai-assistant-page {
+    padding: 20px 0;
+    height: calc(100vh - 72px);
+  }
+  
+  .chat-layout {
+    border-radius: 0;
+    border: none;
+  }
+  
+  .chat-input-area {
+    padding: 16px;
+  }
+}
